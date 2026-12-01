@@ -112,7 +112,7 @@ export default function RootLayout({ children }) {
         </a>
 
         <header className="border-b border-border bg-surface/90 backdrop-blur-sm sticky top-0 z-30">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
             <Link
               href="/"
               className="flex items-center gap-2.5 text-ink font-bold tracking-tight text-sm sm:text-base min-h-[44px]"
@@ -146,7 +146,7 @@ export default function RootLayout({ children }) {
         <div className="flex-1">{children}</div>
 
         <footer className="border-t border-border bg-surface py-8 px-4 sm:px-6 mt-20">
-          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
             <p className="text-center sm:text-left">
               <span className="font-semibold text-ink">Etsy SEO Suite</span> — Independent seller utility tool. Not affiliated with Etsy, Inc.
             </p>

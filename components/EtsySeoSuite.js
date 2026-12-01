@@ -252,8 +252,19 @@ export default function EtsySeoSuite({ nicheData = null }) {
     setTimeout(() => setCopiedKey(''), 2000);
   };
 
+  const fillSampleListing = () => {
+    setProductTitle('Handmade Lavender Soy Candle in Amber Glass Jar');
+    setFeatures('100% natural soy wax, braided cotton wick, 40hr burn time, housewarming gift');
+    setTone('Warm & Aesthetic');
+  };
+
   return (
-    <main id="main-workspace" className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
+    <main id="main-workspace" className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
+      {/* Screen-reader live region for copy feedback */}
+      <div className="sr-only" aria-live="polite">
+        {copiedKey ? 'Copied to clipboard.' : ''}
+      </div>
+
       {/* Breadcrumb on Niche Pages */}
       {nicheData && (
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-muted">
@@ -265,7 +276,7 @@ export default function EtsySeoSuite({ nicheData = null }) {
         </nav>
       )}
 
-      {/* Hero Header — Grounded, Editorial, Asymmetric Left-Aligned */}
+      {/* Hero Header */}
       <header className="mb-8 sm:mb-10 max-w-3xl">
         <div className="inline-flex items-center gap-2 text-xs font-semibold text-terracotta-700 bg-terracotta-50 border border-terracotta-200 px-3 py-1 rounded-md mb-4">
           <span className="h-1.5 w-1.5 rounded-full bg-terracotta-600" aria-hidden="true" />
@@ -347,7 +358,7 @@ export default function EtsySeoSuite({ nicheData = null }) {
         </section>
       )}
 
-      {/* Paid Auto-Delivery Screen (Displays when Dodo payment_id is verified) */}
+      {/* Paid Auto-Delivery Screen */}
       {isPaidSession && (
         <section
           aria-labelledby="paid-pass-heading"
@@ -532,9 +543,20 @@ export default function EtsySeoSuite({ nicheData = null }) {
           <div id="panel-generate" role="tabpanel" aria-labelledby="tab-generate" className="p-5 sm:p-8">
             <form onSubmit={handleGenerate} className="space-y-5">
               <div>
-                <label htmlFor="gen-product-title" className="block text-sm font-semibold text-ink mb-1.5">
-                  Product name or core item <span className="text-terracotta-600">*</span>
-                </label>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <label htmlFor="gen-product-title" className="block text-sm font-semibold text-ink">
+                    Product name or core item <span className="text-terracotta-600">*</span>
+                  </label>
+                  {!productTitle && (
+                    <button
+                      type="button"
+                      onClick={fillSampleListing}
+                      className="text-xs font-semibold text-terracotta-700 hover:text-terracotta-600 underline underline-offset-2"
+                    >
+                      Fill sample item
+                    </button>
+                  )}
+                </div>
                 <input
                   id="gen-product-title"
                   type="text"
@@ -905,7 +927,7 @@ export default function EtsySeoSuite({ nicheData = null }) {
         )}
       </section>
 
-      {/* Checkout Error Notice (if any) */}
+      {/* Checkout Error Notice */}
       {checkoutError && (
         <div role="alert" className="mt-6 p-4 bg-red-50 border border-red-200 rounded-xl text-xs sm:text-sm text-red-900 flex items-start gap-2.5">
           <AlertTriangle size={16} className="text-red-700 shrink-0 mt-0.5" />
@@ -913,7 +935,7 @@ export default function EtsySeoSuite({ nicheData = null }) {
         </div>
       )}
 
-      {/* Pricing Section — Clean Two-Column Comparison */}
+      {/* Pricing Section */}
       <section id="pricing" aria-labelledby="pricing-heading" className="mt-16 pt-12 border-t border-border">
         <div className="max-w-2xl mb-8">
           <h2 id="pricing-heading" className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
@@ -1002,7 +1024,7 @@ export default function EtsySeoSuite({ nicheData = null }) {
         </div>
       </section>
 
-      {/* SEO & Educational FAQ — Structured Editorial List (Replaces Repetitive 6-Card Grid) */}
+      {/* SEO & Educational FAQ */}
       <section aria-labelledby="faq-heading" className="mt-16 pt-12 border-t border-border">
         <div className="max-w-2xl mb-8">
           <h2 id="faq-heading" className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
@@ -1070,7 +1092,7 @@ export default function EtsySeoSuite({ nicheData = null }) {
         </dl>
       </section>
 
-      {/* Programmatic SEO Internal Linking Directory (All 25 Etsy Categories) */}
+      {/* Programmatic SEO Internal Linking Directory (Exact 5x5 Matrix on Desktop) */}
       <section id="categories" aria-labelledby="categories-heading" className="mt-16 pt-12 border-t border-border">
         <div className="max-w-2xl mb-6">
           <h2 id="categories-heading" className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
@@ -1081,21 +1103,22 @@ export default function EtsySeoSuite({ nicheData = null }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5">
           {niches.map((item) => {
             const isCurrent = nicheData?.slug === item.slug;
             return (
               <Link
                 key={item.slug}
                 href={`/tags/${item.slug}`}
-                className={`px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium transition-colors flex items-center justify-between gap-2 min-h-[44px] ${
+                title={item.nicheName}
+                className={`px-3.5 py-2.5 rounded-lg border text-xs font-medium transition-colors flex items-center justify-between gap-2 min-h-[44px] ${
                   isCurrent
                     ? 'bg-terracotta-600 text-white border-terracotta-600 font-semibold'
                     : 'bg-surface hover:bg-terracotta-50 text-ink hover:text-terracotta-700 border-border hover:border-terracotta-200'
                 }`}
               >
-                <span className="truncate">{item.nicheName}</span>
-                <span className={`text-xs font-mono shrink-0 ${isCurrent ? 'text-orange-100' : 'text-muted'}`}>
+                <span className="leading-snug">{item.nicheName}</span>
+                <span className={`text-[11px] font-mono tabular-nums shrink-0 ${isCurrent ? 'text-orange-100' : 'text-muted'}`}>
                   13
                 </span>
               </Link>
